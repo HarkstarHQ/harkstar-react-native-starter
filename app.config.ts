@@ -37,7 +37,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-router',
     // Harkstar sends notifications through your own Firebase project, with React Native Firebase.
     '@react-native-firebase/app',
-    '@react-native-firebase/messaging',
+    [
+      '@react-native-firebase/messaging',
+      // Android's small icon and accent colour for every notification, Harkstar's included. The
+      // resources themselves come from ./plugins/withNotificationIcon.
+      { android: { notificationIcon: '@drawable/notification_icon', notificationColor: '#b45309' } },
+    ],
+    ['./plugins/withNotificationIcon', { color: '#b45309' }],
     // React Native Firebase needs iOS frameworks.
     ['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }],
     [
